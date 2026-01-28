@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            /* Your CRT Scanline Effect */
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 118, 0.06));
+            background-size: 100% 4px, 3px 100%;
+        }
+
+        #box {
+            border: 2px solid #00ff00;
+            padding: 50px;
+            background: rgba(0, 0, 0, 0.9);
+            width: 80%;
+            height: 60%;
+            box-shadow: 0 0 20px #00ff00;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 25px;
+            background: #00ff00;
+            color: black;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        h1 { font-size: 40px; color: #00ff00; text-shadow: 0 0 10px #00ff00; margin-top: 30px; }
+
+        #body-text {
+            font-size: 24px;
+            line-height: 1.6;
+            color: #d1d1d1;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: transparent;
+            color: #00ff00;
+            padding: 15px 30px;
+            border: 1px solid #00ff00;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 18px;
+        }
+
+        .btn:hover {
+            background: #00ff00;
+            color: black;
+            box-shadow: 0 0 15px #00ff00;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box">
+        <div class="top-bar">PROGRAM: Career Trek | USER: Div 13</div>
+
+        <div id="start-screen" style="text-align: center; margin-top: 50px;">
+            <h1>SOFTWARE ENGINEERING</h1>
+            <p style="color: #00ff00; font-size: 20px;">By: Amir</p>
+            <br><br>
+            <button class="btn" onclick="startSystem()">INITIALIZE SYSTEM</button>
+        </div>
+
+        <div id="main-content" style="display: none; height: 100%; flex-direction: column;">
+            <h1 id="title">> SYSTEM_START</h1>
+            <p id="body-text"></p>
+
+            <div class="controls">
+                <span id="slide-count" style="font-size: 14px;">MODULE: 1/5</span>
+                <button id="next-btn" class="btn" onclick="next()">RUN_NEXT_MODULE >></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const info = [
+            { t: "> WHAT_IS_IT?", b: "Software engineers research, design, test and maintain apps and operating systems." },
+            { t: "> THE_DUTIES", b: "They explore user needs, develop databases, and troubleshoot operating systems to keep them running." },
+            { t: "> EARNINGS_REPORT", b: "In B.C., annual earnings are $125,345. High-end wages can reach $91.35/hr. Median pay is $60.10/hr." },
+            { t: "> ENVIRONMENT", b: "There are 17,565 workers in B.C. 77% work full time. You can work in offices, game studios, or at home." },
+            { t: "> THE_END", b: "Any questions?" }
+        ];
+
+        let slideNum = 0;
+
+        function startSystem() {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'flex';
+            next();
+        }
+
+        function typeWriter(text, i) {
+            if (i < text.length) {
+                document.getElementById("body-text").innerHTML = text.substring(0, i+1) + '<span style="color:#00ff00;">_</span>';
+                setTimeout(() => typeWriter(text, i + 1), 20);
+            }
+        }
+
+        function next() {
+            if (slideNum >= info.length) {
+                // This calls the Python quit function
+                pywebview.api.quit();
+                return;
+            }
+
+            const current = info[slideNum];
+            document.getElementById('title').innerText = current.t;
+            document.getElementById('slide-count').innerText = "MODULE: " + (slideNum + 1) + "/5";
+
+            typeWriter(current.b, 0);
+            slideNum++;
+
+            if (slideNum === info.length) {
+                document.getElementById('next-btn').innerText = "QUIT_PROGRAM";
+            }
+        }
+    </script>
+</body>
+</html>

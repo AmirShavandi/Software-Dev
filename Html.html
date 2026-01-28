@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background-color: #121212;
+            color: #00ff00;
+            font-family: 'Monaco', 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        #window-frame {
+            width: 800px;
+            height: 500px;
+            border: 2px solid #333;
+            background: #1a1a1a;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.2);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #title-bar {
+            background: #333;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+
+        #content {
+            padding: 40px;
+            flex-grow: 1;
+            text-align: center;
+        }
+
+        .btn {
+            background: transparent;
+            color: #00ff00;
+            border: 1px solid #00ff00;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 50px;
+        }
+
+        .btn:hover { background: #00ff00; color: black; }
+
+        h1 { font-size: 35px; text-shadow: 2px 2px #000; }
+        p { font-size: 20px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <div id="window-frame">
+        <div id="title-bar">
+            <div>
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <span style="color: #888; font-size: 12px;">Software_Engineering_Career_v1.0.exe</span>
+        </div>
+
+        <div id="content">
+            <h1 id="main-title">LOADING...</h1>
+            <p id="sub-text">Please wait for system initialization.</p>
+            <button class="btn" onclick="updateSlide()">NEXT DATA PACKET >></button>
+        </div>
+    </div>
+
+    <script>
+        const data = [
+            {t: "SOFTWARE ENGINEERING", s: "A career in building the future with code."},
+            {t: "THE LANGUAGES", s: "Python for logic, HTML for visuals."},
+            {t: "MY GAME", s: "This is a look at my development experience."},
+            {t: "PRESENTATION COMPLETE", s: "Process terminated successfully."}
+        ];
+
+        let index = 0;
+
+        function updateSlide() {
+            if(index < data.length) {
+                document.getElementById('main-title').innerText = data[index].t;
+                document.getElementById('sub-text').innerText = data[index].s;
+                index++;
+            } else {
+                index = 0; // Restart
+                updateSlide();
+            }
+        }
+
+        // Run once at start
+        updateSlide();
+    </script>
+</body>
+</html>
